@@ -2,6 +2,7 @@
 #include <iostream>
 #include <set>
 #include <string>
+#include <unordered_map>
 
 int main() {
   // Arrays
@@ -34,4 +35,13 @@ int main() {
   std::cout << "After erase" << '\n';
   for (auto a : set1) std::cout << a << '\n';
   // look https://en.cppreference.com/cpp/container/set for more
+
+  // Hash Maps
+  std::cout << "Hash Maps" << '\n';
+  std::unordered_map<int, std::string> hashMap{};
+  hashMap.emplace(1, "hey1");
+  hashMap.emplace(2, "hey2");
+  hashMap.emplace(3, "hey3");
+  std::cout << hashMap[2] << '\n';
+  // look https://en.cppreference.com/cpp/container/unordered_map for more
 }
