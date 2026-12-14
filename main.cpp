@@ -76,4 +76,39 @@ int main() {
   std::cout << '\n';
   baseDog.printInfos();
   std::cout << '\n';
+
+  Chihuahua chi{"Ben", 1, 5.6, 4.1, true};
+  std::cout << "Is cute: " << chi.isCute() << '\n';
+  chi.makeSound();
+  chi.printInfos();
+
+  Chihuahua chi1{"Neb", 2, 6.5, 1.4, false};
+  std::cout << "Is cute: " << chi1.isCute() << '\n';
+  chi1.makeSound();
+  chi1.printInfos();
+
+  Cat cat1{"Cat", 1, 2.3, 7.6, true};
+  cat1.showClaws();
+  cat1.makeSound();
+  cat1.printInfos();
+
+  Cat cat2{"Tac", 1, 2.3, 7.6, false};
+  cat2.showClaws();
+  cat2.makeSound();
+  cat2.printInfos();
+
+  std::vector<std::unique_ptr<Animal>> Zoo;
+
+  Zoo.push_back(std::make_unique<Animal>("An", 1, 2.3, 4.6));
+  Zoo.push_back(std::make_unique<Dog>("Dog", 1, 2.3, 4.6, "Retriever"));
+  Zoo.push_back(std::make_unique<Chihuahua>("Chi1", 1, 2.3, 4.6, true));
+  Zoo.push_back(std::make_unique<Chihuahua>("Chi2", 1, 2.3, 4.6, false));
+  Zoo.push_back(std::make_unique<Cat>("Cat1", 1, 2.3, 4.6, true));
+  Zoo.push_back(std::make_unique<Cat>("Cat2", 1, 2.3, 4.6, false));
+
+  for (auto&& a : Zoo) {
+    a->printInfos();
+  }
+
+  return 0;
 }
